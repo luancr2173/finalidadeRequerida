@@ -1,1 +1,6 @@
+com/luan/view/TelaFinalidade.class
+com/luan/dao/FinalidadeDAO.class
 com/luan/Main.class
+com/luan/model/FinalidadeRequerida.class
+com/luan/Database.class
+com/luan/controller/FinalidadeController.class

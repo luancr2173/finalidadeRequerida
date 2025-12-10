@@ -1,5 +1,6 @@
 package com.luan;
 
+import com.luan.view.TelaFinalidade;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;

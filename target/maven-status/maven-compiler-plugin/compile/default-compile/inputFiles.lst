@@ -1,3 +1,6 @@
-/home/luan/JavaFXProjects/finalidadeRequerida/finalidadeRequerida/src/main/java/com/luan/TelaFinalidade.java
-/home/luan/JavaFXProjects/finalidadeRequerida/finalidadeRequerida/src/main/java/com/luan/FinalidadeRequerida.java
+/home/luan/JavaFXProjects/finalidadeRequerida/finalidadeRequerida/src/main/java/com/luan/model/FinalidadeRequerida.java
+/home/luan/JavaFXProjects/finalidadeRequerida/finalidadeRequerida/src/main/java/com/luan/controller/FinalidadeController.java
+/home/luan/JavaFXProjects/finalidadeRequerida/finalidadeRequerida/src/main/java/com/luan/dao/FinalidadeDAO.java
+/home/luan/JavaFXProjects/finalidadeRequerida/finalidadeRequerida/src/main/java/com/luan/view/TelaFinalidade.java
 /home/luan/JavaFXProjects/finalidadeRequerida/finalidadeRequerida/src/main/java/com/luan/Main.java
+/home/luan/JavaFXProjects/finalidadeRequerida/finalidadeRequerida/src/main/java/com/luan/Database.java

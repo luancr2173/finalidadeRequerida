@@ -1,25 +1,21 @@
 package com.luan.dao;
 
+import com.luan.Database;
 import com.luan.model.FinalidadeRequerida;
-
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+
 public class FinalidadeDAO {
 
-    // Ajuste a URL/credenciais conforme seu BD
-    private static final String URL = "jdbc:postgresql://<HOST>:<PORT>/<DB>";
-    private static final String USER = "<USUARIO>";
-    private static final String PASSWORD = "<SENHA>";
-
     private Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(URL, USER, PASSWORD);
+        return Database.getConnection();
     }
 
     public List<FinalidadeRequerida> listar() {
         List<FinalidadeRequerida> lista = new ArrayList<>();
-        String sql = "SELECT id, finalidade, subfinalidade, quantidade, consumo FROM finalidade_requerida";
+        String sql = "SELECT id, finalidade, subfinalidade, quantidade, consumo, total FROM finalidade_requerida";
 
         try (Connection c = getConnection();
              PreparedStatement ps = c.prepareStatement(sql);
@@ -36,14 +32,17 @@ public class FinalidadeDAO {
                 lista.add(f);
             }
 
-        } catch (SQLException e) {
+        } catch (Exception e) {
+            // Catch any exception (including RuntimeException from Database.getConnection)
+            // so the UI can continue running even if DB is unreachable.
             e.printStackTrace();
         }
         return lista;
     }
 
-    public void salvar(FinalidadeRequerida f) {
-        String sql = "INSERT INTO finalidade_requerida(finalidade, subfinalidade, quantidade, consumo, total) VALUES (?, ?, ?, ?, ?)";
+    public void salvar(FinalidadeRequerida f) throws SQLException {
+        // Note: 'total' is auto-calculated by PostgreSQL, so we don't insert it
+        String sql = "INSERT INTO finalidade_requerida(finalidade, subfinalidade, quantidade, consumo) VALUES (?, ?, ?, ?) RETURNING id";
 
         try (Connection c = getConnection();
              PreparedStatement ps = c.prepareStatement(sql)) {
@@ -52,16 +51,19 @@ public class FinalidadeDAO {
             ps.setString(2, f.getSubfinalidade());
             ps.setInt(3, f.getQuantidade());
             ps.setDouble(4, f.getConsumo());
-            ps.setDouble(5, f.getTotal());
-            ps.executeUpdate();
 
-        } catch (SQLException e) {
-            e.printStackTrace();
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    f.setId(rs.getInt(1));
+                }
+            }
+
         }
     }
 
     public void atualizar(FinalidadeRequerida f) {
-        String sql = "UPDATE finalidade_requerida SET finalidade=?, subfinalidade=?, quantidade=?, consumo=?, total=? WHERE id=?";
+        // Note: 'total' is auto-calculated by PostgreSQL, so we don't update it
+        String sql = "UPDATE finalidade_requerida SET finalidade=?, subfinalidade=?, quantidade=?, consumo=? WHERE id=?";
 
         try (Connection c = getConnection();
              PreparedStatement ps = c.prepareStatement(sql)) {
@@ -70,8 +72,7 @@ public class FinalidadeDAO {
             ps.setString(2, f.getSubfinalidade());
             ps.setInt(3, f.getQuantidade());
             ps.setDouble(4, f.getConsumo());
-            ps.setDouble(5, f.getTotal());
-            ps.setInt(6, f.getId());
+            ps.setInt(5, f.getId());
             ps.executeUpdate();
 
         } catch (SQLException e) {
